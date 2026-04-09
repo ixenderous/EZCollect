@@ -35,6 +35,8 @@ public class EZCollect : BloonsTD6Mod
 
         var helis = result.GetTowersWithBaseId("HeliPilot").ToList();
         foreach (var heli in helis) PatchHeli(heli);
+
+        ModHelper.Msg<EZCollect>("Patched pickup models");
     }
 
     private void PatchFarm(TowerModel farm)
@@ -45,7 +47,6 @@ public class EZCollect : BloonsTD6Mod
         if (model != null)
         {
             model.collectRadius = PICKUP_RADIUS;
-            ModHelper.Msg<EZCollect>($"Patched: {farm.name}");
         }
     }
 
@@ -60,7 +61,6 @@ public class EZCollect : BloonsTD6Mod
         if (model != null)
         {
             model.collectRadius = PICKUP_RADIUS;
-            ModHelper.Msg<EZCollect>($"Patched: {sniper.name}");
         }
     }
 
@@ -78,13 +78,11 @@ public class EZCollect : BloonsTD6Mod
         if (cashModel != null)
         {
             cashModel.collectRadius = PICKUP_RADIUS;
-            ModHelper.Msg<EZCollect>($"Patched: {heli.name} cashModel");
         }
 
         var livesModel = activateAttackModel.attacks[1]?.weapons[0]?.projectile.GetBehavior<CreateProjectileOnExpireModel>()?.projectile?.GetBehavior<PickupModel>();
         if (livesModel != null) {
             livesModel.collectRadius = PICKUP_RADIUS;
-            ModHelper.Msg<EZCollect>($"Patched: {heli.name} livesModel");
         }
     }
 }
